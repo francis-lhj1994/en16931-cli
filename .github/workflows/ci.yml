@@ -1,0 +1,16 @@
+name: CLI Smoke Test
+
+on: [push, pull_request]
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Verify German Leitweg-ID & SEPA IBAN Mod-97
+        run: |
+          node ./bin/en16931.mjs leitweg 04011000 1234512345
+          node ./bin/en16931.mjs iban DE89370400440532013000

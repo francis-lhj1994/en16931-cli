@@ -1,0 +1,42 @@
+{
+  "name": "en16931-cli",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI & Node.js SDK for European EN 16931 electronic invoicing (XRechnung 3.0, Factur-X 1.07 ISO 19005-3 PDF/A-3b, ZUGFeRD 2.4, Peppol BIS 3.0, Polish KSeF FA(3)), German KoSIT Leitweg-ID Mod 97-10 & SEPA IBAN verification — powered by LevelPDF.com.",
+  "type": "module",
+  "main": "./bin/en16931.mjs",
+  "exports": {
+    ".": "./bin/en16931.mjs"
+  },
+  "bin": {
+    "en16931": "./bin/en16931.mjs",
+    "en16931-cli": "./bin/en16931.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "homepage": "https://levelpdf.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/francis-lhj1994/en16931-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/francis-lhj1994/en16931-cli/issues"
+  },
+  "license": "MIT",
+  "keywords": [
+    "en16931",
+    "xrechnung",
+    "factur-x",
+    "zugferd",
+    "peppol",
+    "ksef",
+    "pdfa3",
+    "einvoice",
+    "e-rechnung",
+    "leitweg-id",
+    "iban",
+    "ubl",
+    "cii",
+    "levelpdf"
+  ]
+}
