@@ -1,16 +1,23 @@
 name: CLI Smoke Test
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   smoke:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: '20'
-      - name: Verify German Leitweg-ID & SEPA IBAN Mod-97
+          node-version: '22'
+      - name: Verify CLI Syntax & Offline Checksum Commands
         run: |
+          node --check ./bin/en16931.mjs
           node ./bin/en16931.mjs leitweg 04011000 1234512345
           node ./bin/en16931.mjs iban DE89370400440532013000
