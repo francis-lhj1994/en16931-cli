@@ -29,18 +29,22 @@ npx -y github:francis-lhj1994/en16931-cli iban DE89370400440532013000
 
 # 6. Generate or Verify ISO 11649 Structured Creditor References (RF / SCOR for SEPA pain.001, 100% offline)
 npx -y github:francis-lhj1994/en16931-cli rf 539007547034
+
+# 7. Generate a 100% Schematron-Valid EN 16931 TypeCode 381 Credit Note / Stornorechnung (BT-25 & BT-26 auto-linked)
+npx -y github:francis-lhj1994/en16931-cli credit-note invoice.xml --out credit-note-381.xml
 ```
 
 ---
 
 ## Free Zero-Upload Browser Tools & AI Ecosystem
 
-- **[LevelPDF.com Studio (33 Free Local Browser Tools · 1,170 Localized Pages)](https://levelpdf.com)**
+- **[LevelPDF.com Studio (34 Free Local Browser Tools · 1,240 Localized Pages)](https://levelpdf.com)**
+- **[1-Click EN 16931 Credit Note (381) / Stornorechnung / Facture d’Avoir Generator](https://levelpdf.com/en/einvoice-credit-note-381-cancellation-generator)** · **[E-Rechnung Stornorechnung & Gutschrift (DE)](https://levelpdf.com/de/e-rechnung-stornorechnung-gutschrift-381-erstellen)**
 - **[ISO 20022 camt.053 Bank Statement XML to Excel/DATEV CSV & E-Invoice Reconciler](https://levelpdf.com/en/camt053-bank-statement-xml-to-excel-csv-einvoice-reconciler)** · **[camt.053 Kontoauszug XML Rechnungsabgleich (DE)](https://levelpdf.com/de/camt053-kontoauszug-xml-in-excel-datev-csv-rechnungsabgleich)**
 - **[Bulk E-Invoice XML to SEPA pain.001 Bank Batch XML (ISO 20022)](https://levelpdf.com/en/einvoice-xml-to-sepa-pain001-bank-batch-xml)** · **[SEPA-Sammelüberweisung pain.001 (DE)](https://levelpdf.com/de/xrechnung-zugferd-in-sepa-sammelueberweisung-pain001-xml)** · **[Virement SEPA Groupé pain.001 (FR)](https://levelpdf.com/fr/convertir-factur-x-xml-en-virement-sepa-pain001-xml)**
 - **[E-Invoice XML to DATEV Buchungsstapel (EXTF) & French FEC CSV](https://levelpdf.com/en/einvoice-xml-to-datev-extf-fec-accounting-csv)** · **[XRechnung in DATEV EXTF (DE)](https://levelpdf.com/de/xrechnung-zugferd-in-datev-buchungsstapel-extf-csv)** · **[Factur-X vers FEC DGFiP (FR)](https://levelpdf.com/fr/convertir-factur-x-xml-en-fec-comptable-csv)**
 - **[Free Visual E-Invoice Generator (No Signup)](https://levelpdf.com/en/free-e-invoice-generator)** · **[E-Invoice XML to Excel (.CSV) & JSON](https://levelpdf.com/en/convert-einvoice-xml-to-excel-csv-json)** · **[PDF vs. XML IBAN-Fraud Detector](https://levelpdf.com/en/hybrid-pdf-xml-discrepancy-iban-fraud-checker)**
-- **[Official Anthropic MCP Registry (`io.github.francis-lhj1994/levelpdf-mcp` v2.5.0 · 9 Tools)](https://github.com/francis-lhj1994/levelpdf-mcp)** · **[Remote MCP (`https://levelpdf.com/mcp`)](https://levelpdf.com/mcp)** · **[Glama MCP Directory](https://glama.ai/mcp/servers/francis-lhj1994/levelpdf-mcp)**
+- **[Official Anthropic MCP Registry (`io.github.francis-lhj1994/levelpdf-mcp` v2.6.0 · 10 Tools)](https://github.com/francis-lhj1994/levelpdf-mcp)** · **[Remote MCP (`https://levelpdf.com/mcp`)](https://levelpdf.com/mcp)** · **[Glama MCP Directory](https://glama.ai/mcp/servers/francis-lhj1994/levelpdf-mcp)**
 - **[Official AI Agent Skill (`npx skills add francis-lhj1994/eu-einvoice-skill`)](https://github.com/francis-lhj1994/eu-einvoice-skill)** · **[GitHub Action CI Gate (`francis-lhj1994/einvoice-validator-action@v1`)](https://github.com/francis-lhj1994/einvoice-validator-action)**
 
 ## License

@@ -108,17 +108,18 @@ export async function convertInvoiceXml(xmlString, { to = 'xrechnung', apiUrl = 
 }
 
 function printHelp() {
-  console.log(`en16931-cli v2.5.0 — European EN 16931 E-Invoice & PDF/A-3b CLI (https://levelpdf.com)
+  console.log(`en16931-cli v2.6.0 — European EN 16931 E-Invoice & PDF/A-3b CLI (https://levelpdf.com)
 
 Usage:
-  en16931 validate <invoice.xml|invoice.pdf> [--fix] [--json]
-  en16931 convert  <invoice.xml> --to <xrechnung|peppol|facturx|zugferd|pdfa3> [--out <file>]
-  en16931 vat      <EU_VAT_OR_ENTERPRISE_ID> [--country <DE|FR|BE|NL|PL|IT|ES|AT|CH>]
-  en16931 leitweg  <coarseId> <fineId>
-  en16931 iban     <IBAN>
-  en16931 rf       <invoiceRefOrRfCode>
+  en16931 validate    <invoice.xml|invoice.pdf> [--fix] [--json]
+  en16931 convert     <invoice.xml> --to <xrechnung|peppol|facturx|zugferd|pdfa3> [--out <file>]
+  en16931 credit-note <invoice.xml> [--number <CN-ID>] [--out <file>]
+  en16931 vat         <EU_VAT_OR_ENTERPRISE_ID> [--country <DE|FR|BE|NL|PL|IT|ES|AT|CH>]
+  en16931 leitweg     <coarseId> <fineId>
+  en16931 iban        <IBAN>
+  en16931 rf          <invoiceRefOrRfCode>
 
-Zero data retention · 33 free local browser tools: https://levelpdf.com`);
+Zero data retention · 34 free local browser tools: https://levelpdf.com`);
 }
 
 async function main() {
@@ -232,6 +233,38 @@ async function main() {
       }
     } else {
       console.error(data.error || 'Conversion failed.');
+      process.exitCode = 1;
+    }
+    return;
+  }
+
+  if (cmd === 'credit-note') {
+    const target = args[1];
+    const numIdx = args.indexOf('--number');
+    const outIdx = args.indexOf('--out');
+    const creditNoteNumber = numIdx > -1 ? args[numIdx + 1] : undefined;
+    const outFile = outIdx > -1 ? args[outIdx + 1] : null;
+    if (!target) {
+      console.error('Usage: en16931 credit-note <invoice.xml> [--number <CN-ID>] [--out <file>]');
+      process.exitCode = 1;
+      return;
+    }
+    const xml = fs.readFileSync(path.resolve(process.cwd(), target), 'utf8');
+    const res = await fetch(`${DEFAULT_API}/api/v1/credit-note`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ xml, mode: 'FULL_CANCELLATION', creditNoteNumber }),
+    });
+    const data = await res.json();
+    if (data.xml) {
+      if (outFile) {
+        fs.writeFileSync(outFile, data.xml, 'utf8');
+        console.log(`Wrote EN 16931 TypeCode 381 Credit Note (${data.creditNoteNumber}, BT-25=${data.precedingInvoiceRef}) -> ${outFile}`);
+      } else {
+        console.log(data.xml);
+      }
+    } else {
+      console.error(data.error || 'Credit note generation failed.');
       process.exitCode = 1;
     }
     return;
