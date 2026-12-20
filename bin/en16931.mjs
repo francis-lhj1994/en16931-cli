@@ -57,6 +57,32 @@ export function computeIso11649Rf(rawInput) {
   return { mode: 'generate', creditorReferenceRf: `RF${check}${body}`, checkDigits: check, valid: true };
 }
 
+export function verifySepaCreditorId(rawCid) {
+  const normalized = String(rawCid || '').replace(/[\s-]+/g, '').toUpperCase();
+  if (!/^[A-Z]{2}[0-9]{2}[A-Z0-9]{3}[A-Z0-9]{1,28}$/.test(normalized)) {
+    return { valid: false, normalized, reason: 'Invalid EPC058-16 SEPA Creditor Identifier structure.' };
+  }
+  const countryCode = normalized.slice(0, 2);
+  const checkDigits = normalized.slice(2, 4);
+  const businessCode = normalized.slice(4, 7);
+  const nationalId = normalized.slice(7);
+  const expectedRem = mod97Alphanumeric(`${nationalId}${countryCode}00`);
+  const expectedCheckDigits = String(98 - expectedRem).padStart(2, '0');
+  const rem = mod97Alphanumeric(`${nationalId}${countryCode}${checkDigits}`);
+  return rem === 1
+    ? { valid: true, normalized, countryCode, checkDigits, businessCode, nationalId }
+    : {
+        valid: false,
+        normalized,
+        countryCode,
+        checkDigits,
+        expectedCheckDigits,
+        businessCode,
+        nationalId,
+        reason: `EPC058-16 Mod 97-10 failed (got ${checkDigits}, expected ${expectedCheckDigits}).`,
+      };
+}
+
 export async function verifyTaxAndPeppolId(identifier, { country, apiUrl = DEFAULT_API } = {}) {
   const res = await fetch(`${apiUrl.replace(/\/+$/, '')}/api/v1/verify-tax-id`, {
     method: 'POST',
@@ -108,7 +134,7 @@ export async function convertInvoiceXml(xmlString, { to = 'xrechnung', apiUrl = 
 }
 
 function printHelp() {
-  console.log(`en16931-cli v2.7.0 — European EN 16931 E-Invoice & PDF/A-3b CLI (https://levelpdf.com)
+  console.log(`en16931-cli v2.8.0 — European EN 16931 E-Invoice & PDF/A-3b CLI (https://levelpdf.com)
 
 Usage:
   en16931 validate    <invoice.xml|invoice.pdf> [--fix] [--json]
@@ -116,11 +142,12 @@ Usage:
   en16931 credit-note <invoice.xml> [--number <CN-ID>] [--out <file>]
   en16931 vat-summary <inv1.xml> [inv2.xml...] [--jurisdiction <DE_USTVA|FR_CA3|NL_BTW|BE_INTERVAT|PL_JPK_V7M|ES_MODELO_303|IT_LIQUIDAZIONE_IVA>]
   en16931 vat         <EU_VAT_OR_ENTERPRISE_ID> [--country <DE|FR|BE|NL|PL|IT|ES|AT|CH>]
+  en16931 creditor-id <SEPA_CREDITOR_ID_BT90>
   en16931 leitweg     <coarseId> <fineId>
   en16931 iban        <IBAN>
   en16931 rf          <invoiceRefOrRfCode>
 
-Zero data retention · 35 free local browser tools: https://levelpdf.com`);
+Zero data retention · 36 free local browser tools: https://levelpdf.com`);
 }
 
 async function main() {
@@ -146,6 +173,19 @@ async function main() {
   if (cmd === 'iban') {
     const iban = args.slice(1).join('');
     const result = verifyIban(iban);
+    console.log(JSON.stringify(result, null, 2));
+    if (!result.valid) process.exitCode = 1;
+    return;
+  }
+
+  if (cmd === 'creditor-id') {
+    const cid = args.slice(1).join('');
+    if (!cid) {
+      console.error('Usage: en16931 creditor-id <SEPA_CREDITOR_ID_BT90>');
+      process.exitCode = 1;
+      return;
+    }
+    const result = verifySepaCreditorId(cid);
     console.log(JSON.stringify(result, null, 2));
     if (!result.valid) process.exitCode = 1;
     return;
