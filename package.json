@@ -1,23 +1,28 @@
 {
   "name": "en16931-cli",
-  "version": "2.9.0",
-  "description": "Zero-dependency CLI & Node.js SDK for European EN 16931 electronic invoicing (XRechnung 3.0 incl. KoSIT BR-DE-18 #SKONTO#, Factur-X 1.07 ISO 19005-3 PDF/A-3b, ZUGFeRD 2.4, Peppol BIS 3.0, Polish KSeF FA(3), Italian FatturaPA 1.2.2, Spanish Facturae 3.2.2), EU 2011/7/EU statutory late-payment interest, EU VAT / Peppol EAS check-digit verification, EPC058-16 SEPA Creditor ID (BT-90), KoSIT Leitweg-ID, ISO 11649 RF & SEPA IBAN math — powered by LevelPDF.com.",
+  "version": "2.9.1",
+  "description": "Zero-dependency CLI & Node.js SDK for European EN 16931 electronic invoicing (Peppol BIS 3.0 UBL to PDF, XRechnung 3.0 incl. KoSIT BR-DE-18 #SKONTO#, Factur-X 1.07 ISO 19005-3 PDF/A-3b, ZUGFeRD 2.4, Polish KSeF FA(3), Italian FatturaPA 1.2.2, Spanish Facturae 3.2.2), EU 2011/7/EU statutory late-payment interest, EU VAT / Peppol EAS check-digit verification, EPC058-16 SEPA Creditor ID (BT-90), KoSIT Leitweg-ID, ISO 11649 RF & SEPA IBAN math — powered by LevelPDF.com.",
   "type": "module",
   "main": "./bin/en16931.mjs",
   "exports": {
     ".": "./bin/en16931.mjs"
   },
   "bin": {
-    "en16931": "./bin/en16931.mjs",
-    "en16931-cli": "./bin/en16931.mjs"
+    "en16931": "bin/en16931.mjs",
+    "en16931-cli": "bin/en16931.mjs"
   },
+  "files": [
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ],
   "engines": {
     "node": ">=18.0.0"
   },
   "homepage": "https://levelpdf.com",
   "repository": {
     "type": "git",
-    "url": "https://github.com/francis-lhj1994/en16931-cli.git"
+    "url": "git+https://github.com/francis-lhj1994/en16931-cli.git"
   },
   "bugs": {
     "url": "https://github.com/francis-lhj1994/en16931-cli/issues"
@@ -29,20 +34,30 @@
     "factur-x",
     "zugferd",
     "peppol",
+    "peppol-to-pdf",
+    "pdf-to-ubl",
+    "csv-to-zugferd",
     "ksef",
+    "fatturapa",
+    "facturae",
+    "pdfa",
     "pdfa3",
     "einvoice",
+    "e-invoicing",
     "e-rechnung",
     "leitweg-id",
     "iban",
+    "sepa",
     "sepa-pain001",
     "sepa-pain008",
+    "camt053",
     "datev",
-    "fatturapa",
-    "facturae",
+    "fec",
+    "gobd",
     "peppol-eas",
     "ubl",
     "cii",
+    "dunning",
     "levelpdf"
   ]
 }
