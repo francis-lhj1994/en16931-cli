@@ -1,5 +1,6 @@
 # `en16931-cli` — European EN 16931 E-Invoice & PDF/A-3b CLI + Node.js SDK
 
+[![npm version](https://img.shields.io/npm/v/en16931-cli?color=cb3837&logo=npm)](https://www.npmjs.com/package/en16931-cli)
 [![CLI Smoke Test](https://github.com/francis-lhj1994/en16931-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/francis-lhj1994/en16931-cli/actions/workflows/ci.yml)
 [![EN 16931 Verified by LevelPDF.com](https://levelpdf.com/api/v1/badge/en16931.svg)](https://levelpdf.com)
 [![Zero Data Retention](https://img.shields.io/badge/GDPR-Zero_Data_Retention-059669)](https://levelpdf.com)
@@ -13,35 +14,35 @@ Zero-dependency **Command-Line Interface (CLI)** and **Node.js 18+ ESM SDK** for
 
 ```bash
 # 1. Validate & optionally Auto-Fix (BR-CO-10..16) any XML or Factur-X/ZUGFeRD PDF
-npx -y github:francis-lhj1994/en16931-cli validate invoice.xml --fix
+npx -y en16931-cli validate invoice.xml --fix
 
 # 2. Convert between XRechnung 3.0 UBL, Peppol BIS 3.0, Factur-X CII, or ISO 19005-3 PDF/A-3b
-npx -y github:francis-lhj1994/en16931-cli convert invoice.xml --to pdfa3 --out invoice-pdfa3b.pdf
+npx -y en16931-cli convert invoice.xml --to pdfa3 --out invoice-pdfa3b.pdf
 
 # 3. Verify EU VAT IDs, National Enterprise IDs (SIRET, KBO 0208, NIP, Partita IVA, NIF/CIF) & Peppol EAS Endpoints
-npx -y github:francis-lhj1994/en16931-cli vat BE0403170701
+npx -y en16931-cli vat BE0403170701
 
 # 4. Compute German B2G Leitweg-ID Check Digits (ISO 7064 Mod 97-10, 100% offline)
-npx -y github:francis-lhj1994/en16931-cli leitweg 04011000 1234512345
+npx -y en16931-cli leitweg 04011000 1234512345
 
 # 5. Verify SEPA Bank IBAN Checksum (ISO 13616 Mod-97, 100% offline)
-npx -y github:francis-lhj1994/en16931-cli iban DE89370400440532013000
+npx -y en16931-cli iban DE89370400440532013000
 
 # 6. Generate or Verify ISO 11649 Structured Creditor References (RF / SCOR for SEPA pain.001, 100% offline)
-npx -y github:francis-lhj1994/en16931-cli rf 539007547034
+npx -y en16931-cli rf 539007547034
 
 # 7. Generate a 100% Schematron-Valid EN 16931 TypeCode 381 Credit Note / Stornorechnung (BT-25 & BT-26 auto-linked)
-npx -y github:francis-lhj1994/en16931-cli credit-note invoice.xml --out credit-note-381.xml
+npx -y en16931-cli credit-note invoice.xml --out credit-note-381.xml
 
 # 8. Aggregate Statutory EU VAT Return Boxes (UStVA / CA3 / BTW / ZM) & GoBD GDPdU SHA-256 Manifest
-npx -y github:francis-lhj1994/en16931-cli vat-summary inv1.xml inv2.xml credit-note-381.xml --jurisdiction DE_USTVA
+npx -y en16931-cli vat-summary inv1.xml inv2.xml credit-note-381.xml --jurisdiction DE_USTVA
 
 # 9. Verify SEPA Direct Debit Creditor Identifier / Gläubiger-ID / ICS (BT-90 EPC058-16 Mod 97-10, 100% offline)
-npx -y github:francis-lhj1994/en16931-cli creditor-id DE98ZZZ09999999999
+npx -y en16931-cli creditor-id DE98ZZZ09999999999
 
 # 10. Format KoSIT BR-DE-18 Structured #SKONTO# Line (with mandatory trailing newline) & Calculate Offline EU 2011/7/EU Late-Payment Interest
-npx -y github:francis-lhj1994/en16931-cli skonto 14 2
-npx -y github:francis-lhj1994/en16931-cli dunning 5712 50 --jurisdiction DE
+npx -y en16931-cli skonto 14 2
+npx -y en16931-cli dunning 5712 50 --jurisdiction DE
 ```
 
 ---
