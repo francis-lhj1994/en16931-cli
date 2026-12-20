@@ -108,7 +108,7 @@ export async function convertInvoiceXml(xmlString, { to = 'xrechnung', apiUrl = 
 }
 
 function printHelp() {
-  console.log(`en16931-cli v2.4.0 — European EN 16931 E-Invoice & PDF/A-3b CLI (https://levelpdf.com)
+  console.log(`en16931-cli v2.5.0 — European EN 16931 E-Invoice & PDF/A-3b CLI (https://levelpdf.com)
 
 Usage:
   en16931 validate <invoice.xml|invoice.pdf> [--fix] [--json]
@@ -118,7 +118,7 @@ Usage:
   en16931 iban     <IBAN>
   en16931 rf       <invoiceRefOrRfCode>
 
-Zero data retention · 32 free local browser tools: https://levelpdf.com`);
+Zero data retention · 33 free local browser tools: https://levelpdf.com`);
 }
 
 async function main() {
