@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>en16931-cli — European EN 16931, XRechnung 3.0, Factur-X PDF/A-3b &amp; SEPA CLI Docs</title>
+  <meta name="description" content="Zero-dependency CLI and Node.js 18+ SDK for EN 16931 e-invoice validation, ISO 19005-3 PDF/A-3b conversion, KoSIT BR-DE-18 #SKONTO#, EU VAT &amp; Peppol checksums, SEPA Creditor IDs, and 2011/7/EU statutory late interest." />
+  <link rel="canonical" href="https://francis-lhj1994.github.io/en16931-cli/" />
+  <style>
+    :root { color-scheme: light; --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --bg: #f8fafc; --card: #ffffff; --blue: #1d4ed8; --ok: #047857; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 36px 20px 72px; }
+    header, .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 26px; margin-bottom: 22px; }
+    nav.top { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; margin-bottom: 14px; }
+    nav.top a { text-decoration: none; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); font-weight: 600; background: var(--bg); }
+    nav.top a.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    h1 { font-size: 27px; line-height: 1.25; margin: 0 0 10px; }
+    h2 { font-size: 19px; margin: 0 0 12px; }
+    p { color: var(--muted); }
+    pre { background: #0f172a; color: #f8fafc; padding: 15px 16px; border-radius: 12px; overflow-x: auto; font-size: 13px; line-height: 1.55; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 14px; }
+    .tool-link { display: block; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); text-decoration: none; color: var(--ink); }
+    .tool-link:hover { border-color: var(--ink); background: #fff; }
+    .tool-link strong { display: block; font-size: 14px; color: var(--blue); margin-bottom: 4px; }
+    .tool-link span { font-size: 12.5px; color: var(--muted); }
+    iframe { width: 100%; min-height: 400px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <nav class="top">
+        <a class="active" href="./">CLI &amp; SDK Reference</a>
+        <a href="./iso20022-sepa-camt053-guide.html">ISO 20022 SEPA &amp; camt.053 Treasury Guide</a>
+        <a href="https://levelpdf.com">LevelPDF.com Browser Studio →</a>
+      </nav>
+      <h1><code>en16931-cli</code> — European EN 16931 E-Invoice, PDF/A-3b &amp; SEPA CLI</h1>
+      <p>Zero-dependency Command-Line Interface and Node.js 18+ ESM SDK for validating, repairing, and converting <strong>XRechnung 3.0</strong>, <strong>Factur-X 1.07 ISO 19005-3 PDF/A-3b</strong>, <strong>ZUGFeRD 2.4</strong>, <strong>Peppol BIS Billing 3.0</strong>, <strong>KSeF FA(3)</strong>, <strong>FatturaPA 1.2.2</strong>, and <strong>Facturae 3.2.2</strong> in terminal and CI/CD pipelines.</p>
+    </header>
+
+    <section class="card">
+      <h2>1. Quickstart CLI Commands (<code>npx</code> — Zero Install)</h2>
+<pre><code># Validate &amp; Auto-Fix EN 16931 XML or Factur-X/ZUGFeRD PDF
+npx -y github:francis-lhj1994/en16931-cli validate invoice.xml --fix
+
+# Convert XML to ISO 19005-3 PDF/A-3b Hybrid (sRGB ICC + DejaVu TTF + /AF)
+npx -y github:francis-lhj1994/en16931-cli convert invoice.xml --to pdfa3 --out invoice-pdfa3b.pdf
+
+# Offline EU VAT, Peppol EAS, Leitweg-ID (BT-10), IBAN, RF &amp; SEPA Creditor ID (BT-90) Checksums
+npx -y github:francis-lhj1994/en16931-cli vat BE0403170701
+npx -y github:francis-lhj1994/en16931-cli leitweg 04011000 1234512345
+npx -y github:francis-lhj1994/en16931-cli iban DE89370400440532013000
+npx -y github:francis-lhj1994/en16931-cli creditor-id DE98ZZZ09999999999
+
+# Offline KoSIT BR-DE-18 #SKONTO# Formatter &amp; EU 2011/7/EU Late-Payment Interest Calculator
+npx -y github:francis-lhj1994/en16931-cli skonto 14 2
+npx -y github:francis-lhj1994/en16931-cli dunning 5712 50 --jurisdiction DE</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>2. Common Schematron Error Auto-Fix Guides</h2>
+      <div class="grid">
+        <a class="tool-link" href="https://levelpdf.com/de/fehler/br-de-18">
+          <strong>BR-DE-18 (BT-20) — KoSIT Structured #SKONTO#</strong>
+          <span>Fix missing trailing newline (\n) and #SKONTO#TAGE=..#PROZENT=..# syntax in XRechnung 3.0.</span>
+        </a>
+        <a class="tool-link" href="https://levelpdf.com/en/error/br-co-15">
+          <strong>BR-CO-15 (BT-112) — Gross Tax-Inclusive Summation</strong>
+          <span>Resolve cent-level rounding drift between BT-109 + BT-110 and BT-112.</span>
+        </a>
+        <a class="tool-link" href="https://levelpdf.com/de/fehler/br-de-15">
+          <strong>BR-DE-15 (BT-10) — Missing Buyer Reference / Leitweg-ID</strong>
+          <span>Compute ISO 7064 Mod 97-10 check digits and populate BuyerReference.</span>
+        </a>
+        <a class="tool-link" href="https://levelpdf.com/en/error/peppol-en16931-r008">
+          <strong>PEPPOL-EN16931-R008 — Empty XML Elements</strong>
+          <span>Strip empty UBL/CII tags rejected by Belgian &amp; EU Peppol Access Points.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Interactive Zero-Upload Browser Validator</h2>
+      <iframe src="https://levelpdf.com/embed/validator?lang=en" title="EN 16931 Zero-Upload Validator" loading="lazy"></iframe>
+    </section>
+  </div>
+</body>
+</html>
