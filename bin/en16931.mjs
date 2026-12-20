@@ -83,6 +83,56 @@ export function verifySepaCreditorId(rawCid) {
       };
 }
 
+export function formatBrDe18Skonto(days = 14, percent = 2, basisAmount) {
+  const d = Math.max(1, Math.round(Number(days) || 14));
+  const p = Number(percent);
+  if (!Number.isFinite(p) || p <= 0 || p > 100) {
+    throw new Error('Skonto percent must be between 0.01 and 100.00');
+  }
+  const basisPart =
+    basisAmount !== undefined && Number.isFinite(Number(basisAmount)) && Number(basisAmount) > 0
+      ? `BASISBETRAG=${Number(basisAmount).toFixed(2)}#`
+      : '';
+  const bt20Line = `#SKONTO#TAGE=${d}#PROZENT=${p.toFixed(2)}#${basisPart}\n`;
+  return { valid: true, rule: 'BR-DE-18', days: d, percent: Number(p.toFixed(2)), bt20Line };
+}
+
+export function calculateOfflineEuLateInterest(
+  principalAmount,
+  overdueDays,
+  jurisdiction = 'DE',
+) {
+  const rates = {
+    DE: { annualRatePct: 10.27, flatFee: 40, currency: 'EUR', citation: '§ 288 Abs. 2 & 5 BGB' },
+    FR: { annualRatePct: 12.15, flatFee: 40, currency: 'EUR', citation: 'Code de commerce Art. L441-10 & D441-5' },
+    NL: { annualRatePct: 10.15, flatFee: 40, currency: 'EUR', citation: 'Art. 6:119a BW' },
+    BE: { annualRatePct: 10.5, flatFee: 40, currency: 'EUR', citation: 'Wet 02/08/2002 Art. 5 & 6' },
+    ES: { annualRatePct: 10.15, flatFee: 40, currency: 'EUR', citation: 'Ley 3/2004 Art. 7 & 8' },
+    IT: { annualRatePct: 10.15, flatFee: 40, currency: 'EUR', citation: 'D.Lgs. 231/2002 Art. 5 & 6' },
+    PL: { annualRatePct: 15.25, flatFee: 40, currency: 'EUR', citation: 'Ustawa o terminach zapłaty Art. 8 & 10' },
+  };
+  const jur = String(jurisdiction || 'DE').toUpperCase();
+  const preset = rates[jur] || rates.DE;
+  const principal = Math.max(0, Number(Number(principalAmount || 0).toFixed(2)));
+  const days = Math.max(0, Math.round(Number(overdueDays) || 0));
+  const interest =
+    principal > 0 && days > 0
+      ? Number(((principal * (preset.annualRatePct / 100) * days) / 365).toFixed(2))
+      : 0;
+  const flatFee = principal > 0 && days > 0 ? preset.flatFee : 0;
+  const totalClaim = Number((principal + interest + flatFee).toFixed(2));
+  return {
+    jurisdiction: jur,
+    legalCitation: preset.citation,
+    principal,
+    overdueDays: days,
+    annualRatePct: preset.annualRatePct,
+    statutoryInterest: interest,
+    flatRecoveryFeeEur: flatFee,
+    totalClaim,
+  };
+}
+
 export async function verifyTaxAndPeppolId(identifier, { country, apiUrl = DEFAULT_API } = {}) {
   const res = await fetch(`${apiUrl.replace(/\/+$/, '')}/api/v1/verify-tax-id`, {
     method: 'POST',
@@ -134,7 +184,7 @@ export async function convertInvoiceXml(xmlString, { to = 'xrechnung', apiUrl = 
 }
 
 function printHelp() {
-  console.log(`en16931-cli v2.8.0 — European EN 16931 E-Invoice & PDF/A-3b CLI (https://levelpdf.com)
+  console.log(`en16931-cli v2.9.0 — European EN 16931 E-Invoice & PDF/A-3b CLI (https://levelpdf.com)
 
 Usage:
   en16931 validate    <invoice.xml|invoice.pdf> [--fix] [--json]
@@ -142,12 +192,14 @@ Usage:
   en16931 credit-note <invoice.xml> [--number <CN-ID>] [--out <file>]
   en16931 vat-summary <inv1.xml> [inv2.xml...] [--jurisdiction <DE_USTVA|FR_CA3|NL_BTW|BE_INTERVAT|PL_JPK_V7M|ES_MODELO_303|IT_LIQUIDAZIONE_IVA>]
   en16931 vat         <EU_VAT_OR_ENTERPRISE_ID> [--country <DE|FR|BE|NL|PL|IT|ES|AT|CH>]
+  en16931 skonto      <days> <percent> [--basis <amount>]
+  en16931 dunning     <principalAmount> <overdueDays> [--jurisdiction <DE|FR|NL|BE|ES|IT|PL>]
   en16931 creditor-id <SEPA_CREDITOR_ID_BT90>
   en16931 leitweg     <coarseId> <fineId>
   en16931 iban        <IBAN>
   en16931 rf          <invoiceRefOrRfCode>
 
-Zero data retention · 36 free local browser tools: https://levelpdf.com`);
+Zero data retention · 37 free local browser tools: https://levelpdf.com`);
 }
 
 async function main() {
@@ -188,6 +240,32 @@ async function main() {
     const result = verifySepaCreditorId(cid);
     console.log(JSON.stringify(result, null, 2));
     if (!result.valid) process.exitCode = 1;
+    return;
+  }
+
+  if (cmd === 'skonto') {
+    const [, daysArg, pctArg] = args;
+    const bIdx = args.indexOf('--basis');
+    const basis = bIdx > -1 ? Number(args[bIdx + 1]) : undefined;
+    if (!daysArg || !pctArg) {
+      console.error('Usage: en16931 skonto <days> <percent> [--basis <amount>]');
+      process.exitCode = 1;
+      return;
+    }
+    console.log(JSON.stringify(formatBrDe18Skonto(daysArg, pctArg, basis), null, 2));
+    return;
+  }
+
+  if (cmd === 'dunning') {
+    const [, amtArg, daysArg] = args;
+    const jIdx = args.indexOf('--jurisdiction');
+    const jur = jIdx > -1 ? args[jIdx + 1] : 'DE';
+    if (!amtArg || !daysArg) {
+      console.error('Usage: en16931 dunning <principalAmount> <overdueDays> [--jurisdiction <DE|FR|NL|BE|ES|IT|PL>]');
+      process.exitCode = 1;
+      return;
+    }
+    console.log(JSON.stringify(calculateOfflineEuLateInterest(amtArg, daysArg, jur), null, 2));
     return;
   }
 

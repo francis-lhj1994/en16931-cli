@@ -1,7 +1,7 @@
 {
   "name": "en16931-cli",
-  "version": "2.8.0",
-  "description": "Zero-dependency CLI & Node.js SDK for European EN 16931 electronic invoicing (XRechnung 3.0, Factur-X 1.07 ISO 19005-3 PDF/A-3b, ZUGFeRD 2.4, Peppol BIS 3.0, Polish KSeF FA(3), Italian FatturaPA 1.2.2, Spanish Facturae 3.2.2), EU VAT / Peppol EAS check-digit verification, EPC058-16 SEPA Creditor ID (BT-90), KoSIT Leitweg-ID, ISO 11649 RF & SEPA IBAN math — powered by LevelPDF.com.",
+  "version": "2.9.0",
+  "description": "Zero-dependency CLI & Node.js SDK for European EN 16931 electronic invoicing (XRechnung 3.0 incl. KoSIT BR-DE-18 #SKONTO#, Factur-X 1.07 ISO 19005-3 PDF/A-3b, ZUGFeRD 2.4, Peppol BIS 3.0, Polish KSeF FA(3), Italian FatturaPA 1.2.2, Spanish Facturae 3.2.2), EU 2011/7/EU statutory late-payment interest, EU VAT / Peppol EAS check-digit verification, EPC058-16 SEPA Creditor ID (BT-90), KoSIT Leitweg-ID, ISO 11649 RF & SEPA IBAN math — powered by LevelPDF.com.",
   "type": "module",
   "main": "./bin/en16931.mjs",
   "exports": {

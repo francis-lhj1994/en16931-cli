@@ -22,4 +22,6 @@ jobs:
           node ./bin/en16931.mjs leitweg 04011000 1234512345
           node ./bin/en16931.mjs iban DE89370400440532013000
           node ./bin/en16931.mjs creditor-id DE98ZZZ09999999999
+          node ./bin/en16931.mjs skonto 14 2
+          node ./bin/en16931.mjs dunning 5712 50 --jurisdiction DE
           node ./bin/en16931.mjs rf 539007547034

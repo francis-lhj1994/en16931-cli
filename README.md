@@ -38,13 +38,18 @@ npx -y github:francis-lhj1994/en16931-cli vat-summary inv1.xml inv2.xml credit-n
 
 # 9. Verify SEPA Direct Debit Creditor Identifier / Gläubiger-ID / ICS (BT-90 EPC058-16 Mod 97-10, 100% offline)
 npx -y github:francis-lhj1994/en16931-cli creditor-id DE98ZZZ09999999999
+
+# 10. Format KoSIT BR-DE-18 Structured #SKONTO# Line (with mandatory trailing newline) & Calculate Offline EU 2011/7/EU Late-Payment Interest
+npx -y github:francis-lhj1994/en16931-cli skonto 14 2
+npx -y github:francis-lhj1994/en16931-cli dunning 5712 50 --jurisdiction DE
 ```
 
 ---
 
 ## Free Zero-Upload Browser Tools & AI Ecosystem
 
-- **[LevelPDF.com Studio (36 Free Local Browser Tools · 1,380 Localized Pages)](https://levelpdf.com)**
+- **[LevelPDF.com Studio (37 Free Local Browser Tools · 1,457 Localized Pages)](https://levelpdf.com)**
+- **[EU 2011/7/EU Statutory B2B Late-Payment Interest (§ 288 BGB / L441-10 + €40) & 3-Stage Dunning PDF + SEPA QR](https://levelpdf.com/en/eu-late-payment-interest-dunning-notice-pdf-sepa-qr-generator)** · **[Verzugszinsenrechner & Mahnung PDF (DE)](https://levelpdf.com/de/verzugszinsenrechner-b2b-mahnung-pdf-girocode-generator)**
 - **[ISO 20022 SEPA Direct Debit pain.008 (CORE & B2B) Batch XML, Creditor ID Verifier & Mandate PDF](https://levelpdf.com/en/sepa-direct-debit-pain008-xml-mandate-generator)** · **[SEPA-Lastschrift pain.008 & Gläubiger-ID (DE)](https://levelpdf.com/de/sepa-lastschrift-pain008-xml-mandat-generator)**
 - **[EU VAT Return Calculator (UStVA / CA3 / BTW / ZM) & GoBD GDPdU SHA-256 Audit ZIP Packager](https://levelpdf.com/en/eu-vat-return-ustva-ca3-gobd-audit-zip-archive)** · **[UStVA & GoBD-Prüfarchiv (DE)](https://levelpdf.com/de/e-rechnung-ustva-zm-rechner-gobd-gdpdu-archiv-zip)**
 - **[1-Click EN 16931 Credit Note (381) / Stornorechnung / Facture d’Avoir Generator](https://levelpdf.com/en/einvoice-credit-note-381-cancellation-generator)** · **[E-Rechnung Stornorechnung & Gutschrift (DE)](https://levelpdf.com/de/e-rechnung-stornorechnung-gutschrift-381-erstellen)**
@@ -52,7 +57,7 @@ npx -y github:francis-lhj1994/en16931-cli creditor-id DE98ZZZ09999999999
 - **[Bulk E-Invoice XML to SEPA pain.001 Bank Batch XML (ISO 20022)](https://levelpdf.com/en/einvoice-xml-to-sepa-pain001-bank-batch-xml)** · **[SEPA-Sammelüberweisung pain.001 (DE)](https://levelpdf.com/de/xrechnung-zugferd-in-sepa-sammelueberweisung-pain001-xml)** · **[Virement SEPA Groupé pain.001 (FR)](https://levelpdf.com/fr/convertir-factur-x-xml-en-virement-sepa-pain001-xml)**
 - **[E-Invoice XML to DATEV Buchungsstapel (EXTF) & French FEC CSV](https://levelpdf.com/en/einvoice-xml-to-datev-extf-fec-accounting-csv)** · **[XRechnung in DATEV EXTF (DE)](https://levelpdf.com/de/xrechnung-zugferd-in-datev-buchungsstapel-extf-csv)** · **[Factur-X vers FEC DGFiP (FR)](https://levelpdf.com/fr/convertir-factur-x-xml-en-fec-comptable-csv)**
 - **[Free Visual E-Invoice Generator (No Signup)](https://levelpdf.com/en/free-e-invoice-generator)** · **[E-Invoice XML to Excel (.CSV) & JSON](https://levelpdf.com/en/convert-einvoice-xml-to-excel-csv-json)** · **[PDF vs. XML IBAN-Fraud Detector](https://levelpdf.com/en/hybrid-pdf-xml-discrepancy-iban-fraud-checker)**
-- **[Official Anthropic MCP Registry (`io.github.francis-lhj1994/levelpdf-mcp` v2.8.0 · 12 Tools)](https://github.com/francis-lhj1994/levelpdf-mcp)** · **[Remote MCP (`https://levelpdf.com/mcp`)](https://levelpdf.com/mcp)** · **[Glama MCP Directory](https://glama.ai/mcp/servers/francis-lhj1994/levelpdf-mcp)**
+- **[Official Anthropic MCP Registry (`io.github.francis-lhj1994/levelpdf-mcp` v2.9.0 · 13 Tools)](https://github.com/francis-lhj1994/levelpdf-mcp)** · **[Remote MCP (`https://levelpdf.com/mcp`)](https://levelpdf.com/mcp)** · **[Glama MCP Directory](https://glama.ai/mcp/servers/francis-lhj1994/levelpdf-mcp)**
 - **[Official AI Agent Skill (`npx skills add francis-lhj1994/eu-einvoice-skill`)](https://github.com/francis-lhj1994/eu-einvoice-skill)** · **[GitHub Action CI Gate (`francis-lhj1994/einvoice-validator-action@v1`)](https://github.com/francis-lhj1994/einvoice-validator-action)**
 
 ## License
