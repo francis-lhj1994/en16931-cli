@@ -18,23 +18,29 @@ npx -y github:francis-lhj1994/en16931-cli validate invoice.xml --fix
 # 2. Convert between XRechnung 3.0 UBL, Peppol BIS 3.0, Factur-X CII, or ISO 19005-3 PDF/A-3b
 npx -y github:francis-lhj1994/en16931-cli convert invoice.xml --to pdfa3 --out invoice-pdfa3b.pdf
 
-# 3. Compute German B2G Leitweg-ID Check Digits (ISO 7064 Mod 97-10, 100% offline)
+# 3. Verify EU VAT IDs, National Enterprise IDs (SIRET, KBO 0208, NIP, Partita IVA, NIF/CIF) & Peppol EAS Endpoints
+npx -y github:francis-lhj1994/en16931-cli vat BE0403170701
+
+# 4. Compute German B2G Leitweg-ID Check Digits (ISO 7064 Mod 97-10, 100% offline)
 npx -y github:francis-lhj1994/en16931-cli leitweg 04011000 1234512345
 
-# 4. Verify SEPA Bank IBAN Checksum (ISO 13616 Mod-97, 100% offline)
+# 5. Verify SEPA Bank IBAN Checksum (ISO 13616 Mod-97, 100% offline)
 npx -y github:francis-lhj1994/en16931-cli iban DE89370400440532013000
+
+# 6. Generate or Verify ISO 11649 Structured Creditor References (RF / SCOR for SEPA pain.001, 100% offline)
+npx -y github:francis-lhj1994/en16931-cli rf 539007547034
 ```
 
 ---
 
 ## Free Zero-Upload Browser Tools & AI Ecosystem
 
-- **[LevelPDF.com Studio (26 Free Local Browser Tools · 708 Localized Pages)](https://levelpdf.com)**
-- **[Free Visual E-Invoice Generator (No Signup)](https://levelpdf.com/en/free-e-invoice-generator)** · **[E-Rechnung erstellen kostenlos (DE)](https://levelpdf.com/de/e-rechnung-erstellen-kostenlos)** · **[Générateur Factur-X Gratuit (FR)](https://levelpdf.com/fr/generateur-factur-x-gratuit)**
-- **[FatturaPA 1.2 (Italy SdI) → Peppol & XRechnung](https://levelpdf.com/en/fatturapa-xml-to-peppol-xrechnung-facturx-converter)** · **[Facturae 3.2 (Spain) → EN 16931](https://levelpdf.com/en/spanish-facturae-xml-to-peppol-en16931-pdf-converter)**
-- **[Convert PDF to ISO 19005-3 PDF/A-3b](https://levelpdf.com/en/convert-pdf-to-pdfa)** · **[Zero-Trace GDPR PDF Redactor](https://levelpdf.com/en/redact-pdf)** · **[Unlock PDF Locally](https://levelpdf.com/en/unlock-pdf)**
-- **[Official Anthropic MCP Registry (`io.github.francis-lhj1994/levelpdf-mcp` v2.2.0)](https://github.com/francis-lhj1994/levelpdf-mcp)** · **[Remote MCP (`https://levelpdf.com/mcp`)](https://levelpdf.com/mcp)**
-- **[GitHub Action CI Gate (`francis-lhj1994/einvoice-validator-action@v1`)](https://github.com/francis-lhj1994/einvoice-validator-action)**
+- **[LevelPDF.com Studio (32 Free Local Browser Tools · 1,100 Localized Pages)](https://levelpdf.com)**
+- **[Bulk E-Invoice XML to SEPA pain.001 Bank Batch XML (ISO 20022)](https://levelpdf.com/en/einvoice-xml-to-sepa-pain001-bank-batch-xml)** · **[SEPA-Sammelüberweisung pain.001 (DE)](https://levelpdf.com/de/xrechnung-zugferd-in-sepa-sammelueberweisung-pain001-xml)** · **[Virement SEPA Groupé pain.001 (FR)](https://levelpdf.com/fr/convertir-factur-x-xml-en-virement-sepa-pain001-xml)**
+- **[E-Invoice XML to DATEV Buchungsstapel (EXTF) & French FEC CSV](https://levelpdf.com/en/einvoice-xml-to-datev-extf-fec-accounting-csv)** · **[XRechnung in DATEV EXTF (DE)](https://levelpdf.com/de/xrechnung-zugferd-in-datev-buchungsstapel-extf-csv)** · **[Factur-X vers FEC DGFiP (FR)](https://levelpdf.com/fr/convertir-factur-x-xml-en-fec-comptable-csv)**
+- **[Free Visual E-Invoice Generator (No Signup)](https://levelpdf.com/en/free-e-invoice-generator)** · **[E-Invoice XML to Excel (.CSV) & JSON](https://levelpdf.com/en/convert-einvoice-xml-to-excel-csv-json)** · **[PDF vs. XML IBAN-Fraud Detector](https://levelpdf.com/en/hybrid-pdf-xml-discrepancy-iban-fraud-checker)**
+- **[Official Anthropic MCP Registry (`io.github.francis-lhj1994/levelpdf-mcp` v2.4.0)](https://github.com/francis-lhj1994/levelpdf-mcp)** · **[Remote MCP (`https://levelpdf.com/mcp`)](https://levelpdf.com/mcp)** · **[Glama MCP Directory](https://glama.ai/mcp/servers/francis-lhj1994/levelpdf-mcp)**
+- **[Official AI Agent Skill (`npx skills add francis-lhj1994/eu-einvoice-skill`)](https://github.com/francis-lhj1994/eu-einvoice-skill)** · **[GitHub Action CI Gate (`francis-lhj1994/einvoice-validator-action@v1`)](https://github.com/francis-lhj1994/einvoice-validator-action)**
 
 ## License
 

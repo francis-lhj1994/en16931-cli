@@ -44,6 +44,28 @@ export function verifyIban(rawIban) {
     : { valid: false, normalized, reason: `Mod-97 remainder was ${rem} (expected 1).` };
 }
 
+export function computeIso11649Rf(rawInput) {
+  const clean = String(rawInput).replace(/[^0-9A-Za-z]/g, '').toUpperCase();
+  if (/^RF[0-9]{2}[0-9A-Z]{1,21}$/.test(clean)) {
+    const valid = mod97Alphanumeric(clean.slice(4) + clean.slice(0, 4)) === 1;
+    return { mode: 'verify', creditorReferenceRf: clean, valid };
+  }
+  const body = clean.slice(0, 21);
+  if (!body) throw new Error('Provide 1-21 alphanumeric reference characters.');
+  const rem = mod97Alphanumeric(`${body}RF00`);
+  const check = String(98 - rem).padStart(2, '0');
+  return { mode: 'generate', creditorReferenceRf: `RF${check}${body}`, checkDigits: check, valid: true };
+}
+
+export async function verifyTaxAndPeppolId(identifier, { country, apiUrl = DEFAULT_API } = {}) {
+  const res = await fetch(`${apiUrl.replace(/\/+$/, '')}/api/v1/verify-tax-id`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'User-Agent': 'en16931-cli/2.4.0' },
+    body: JSON.stringify({ identifier, ...(country ? { country } : {}) }),
+  });
+  return res.json();
+}
+
 export async function validateInvoiceFile(filePath, { autoFix = false, apiUrl = DEFAULT_API } = {}) {
   const abs = path.resolve(process.cwd(), filePath);
   const ext = path.extname(abs).toLowerCase();
@@ -54,7 +76,7 @@ export async function validateInvoiceFile(filePath, { autoFix = false, apiUrl = 
 
   const res = await fetch(`${apiUrl.replace(/\/+$/, '')}/api/v1/validate`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'User-Agent': 'en16931-cli/1.0.0' },
+    headers: { 'Content-Type': 'application/json', 'User-Agent': 'en16931-cli/2.4.0' },
     body: JSON.stringify(body),
   });
   return res.json();
@@ -65,7 +87,7 @@ export async function convertInvoiceXml(xmlString, { to = 'xrechnung', apiUrl = 
   if (to === 'pdfa3' || to === 'facturx-pdf') {
     const res = await fetch(`${base}/api/v1/convert/facturx-pdf`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'User-Agent': 'en16931-cli/1.0.0' },
+      headers: { 'Content-Type': 'application/json', 'User-Agent': 'en16931-cli/2.4.0' },
       body: JSON.stringify({ xml: xmlString }),
     });
     return res.json();
@@ -79,22 +101,24 @@ export async function convertInvoiceXml(xmlString, { to = 'xrechnung', apiUrl = 
   const targetProfile = profileMap[to.toLowerCase()] || 'XRECHNUNG_3_0_UBL';
   const res = await fetch(`${base}/api/v1/convert/xml`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'User-Agent': 'en16931-cli/1.0.0' },
+    headers: { 'Content-Type': 'application/json', 'User-Agent': 'en16931-cli/2.4.0' },
     body: JSON.stringify({ xml: xmlString, targetProfile }),
   });
   return res.json();
 }
 
 function printHelp() {
-  console.log(`en16931-cli v1.0.0 — European EN 16931 E-Invoice & PDF/A-3b CLI (https://levelpdf.com)
+  console.log(`en16931-cli v2.4.0 — European EN 16931 E-Invoice & PDF/A-3b CLI (https://levelpdf.com)
 
 Usage:
   en16931 validate <invoice.xml|invoice.pdf> [--fix] [--json]
   en16931 convert  <invoice.xml> --to <xrechnung|peppol|facturx|zugferd|pdfa3> [--out <file>]
+  en16931 vat      <EU_VAT_OR_ENTERPRISE_ID> [--country <DE|FR|BE|NL|PL|IT|ES|AT|CH>]
   en16931 leitweg  <coarseId> <fineId>
   en16931 iban     <IBAN>
+  en16931 rf       <invoiceRefOrRfCode>
 
-Zero data retention · Interactive browser tools: https://levelpdf.com`);
+Zero data retention · 32 free local browser tools: https://levelpdf.com`);
 }
 
 async function main() {
@@ -120,6 +144,34 @@ async function main() {
   if (cmd === 'iban') {
     const iban = args.slice(1).join('');
     const result = verifyIban(iban);
+    console.log(JSON.stringify(result, null, 2));
+    if (!result.valid) process.exitCode = 1;
+    return;
+  }
+
+  if (cmd === 'rf') {
+    const refInput = args.slice(1).join('');
+    if (!refInput) {
+      console.error('Usage: en16931 rf <invoiceRefOrRfCode>');
+      process.exitCode = 1;
+      return;
+    }
+    const result = computeIso11649Rf(refInput);
+    console.log(JSON.stringify(result, null, 2));
+    if (!result.valid) process.exitCode = 1;
+    return;
+  }
+
+  if (cmd === 'vat') {
+    const idArg = args[1];
+    if (!idArg) {
+      console.error('Usage: en16931 vat <EU_VAT_OR_ENTERPRISE_ID> [--country <DE|FR|BE|NL|PL|IT|ES|AT|CH>]');
+      process.exitCode = 1;
+      return;
+    }
+    const cIdx = args.indexOf('--country');
+    const country = cIdx > -1 ? args[cIdx + 1] : undefined;
+    const result = await verifyTaxAndPeppolId(idArg, { country });
     console.log(JSON.stringify(result, null, 2));
     if (!result.valid) process.exitCode = 1;
     return;
