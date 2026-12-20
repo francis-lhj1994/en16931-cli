@@ -1,6 +1,6 @@
 {
   "name": "en16931-cli",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "description": "Zero-dependency CLI & Node.js SDK for European EN 16931 electronic invoicing (XRechnung 3.0, Factur-X 1.07 ISO 19005-3 PDF/A-3b, ZUGFeRD 2.4, Peppol BIS 3.0, Polish KSeF FA(3), Italian FatturaPA 1.2.2, Spanish Facturae 3.2.2), EU VAT / Peppol EAS check-digit verification, KoSIT Leitweg-ID, ISO 11649 RF & SEPA IBAN math — powered by LevelPDF.com.",
   "type": "module",
   "main": "./bin/en16931.mjs",

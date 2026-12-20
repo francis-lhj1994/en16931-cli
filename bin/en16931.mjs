@@ -108,18 +108,19 @@ export async function convertInvoiceXml(xmlString, { to = 'xrechnung', apiUrl = 
 }
 
 function printHelp() {
-  console.log(`en16931-cli v2.6.0 — European EN 16931 E-Invoice & PDF/A-3b CLI (https://levelpdf.com)
+  console.log(`en16931-cli v2.7.0 — European EN 16931 E-Invoice & PDF/A-3b CLI (https://levelpdf.com)
 
 Usage:
   en16931 validate    <invoice.xml|invoice.pdf> [--fix] [--json]
   en16931 convert     <invoice.xml> --to <xrechnung|peppol|facturx|zugferd|pdfa3> [--out <file>]
   en16931 credit-note <invoice.xml> [--number <CN-ID>] [--out <file>]
+  en16931 vat-summary <inv1.xml> [inv2.xml...] [--jurisdiction <DE_USTVA|FR_CA3|NL_BTW|BE_INTERVAT|PL_JPK_V7M|ES_MODELO_303|IT_LIQUIDAZIONE_IVA>]
   en16931 vat         <EU_VAT_OR_ENTERPRISE_ID> [--country <DE|FR|BE|NL|PL|IT|ES|AT|CH>]
   en16931 leitweg     <coarseId> <fineId>
   en16931 iban        <IBAN>
   en16931 rf          <invoiceRefOrRfCode>
 
-Zero data retention · 34 free local browser tools: https://levelpdf.com`);
+Zero data retention · 35 free local browser tools: https://levelpdf.com`);
 }
 
 async function main() {
@@ -267,6 +268,29 @@ async function main() {
       console.error(data.error || 'Credit note generation failed.');
       process.exitCode = 1;
     }
+    return;
+  }
+
+  if (cmd === 'vat-summary') {
+    const jIdx = args.indexOf('--jurisdiction');
+    const jurisdiction = jIdx > 0 ? args[jIdx + 1] : 'DE_USTVA';
+    const fileArgs = args
+      .slice(1)
+      .filter((a, idx) => a !== '--jurisdiction' && (jIdx <= 0 || idx + 1 !== jIdx + 1));
+    if (fileArgs.length === 0) {
+      console.error('Usage: en16931 vat-summary <inv1.xml> [inv2.xml...] [--jurisdiction DE_USTVA]');
+      process.exitCode = 1;
+      return;
+    }
+    const xmlList = fileArgs.map((fp) => fs.readFileSync(path.resolve(process.cwd(), fp), 'utf8'));
+    const res = await fetch(`${DEFAULT_API.replace(/\/+$/, '')}/api/v1/vat-gobd-summary`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'User-Agent': 'en16931-cli/2.7.0' },
+      body: JSON.stringify({ xmlList, jurisdiction }),
+    });
+    const data = await res.json();
+    console.log(JSON.stringify(data, null, 2));
+    if (!res.ok) process.exitCode = 1;
     return;
   }
 
