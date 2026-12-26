@@ -10,7 +10,7 @@
 > **Need a Zero-Install Visual Browser UI (0 Bytes Uploaded · 100% Local Browser RAM · No Login)?**
 > - **[Launch LevelPDF.com Browser Studio (39 Free Local PDF & EN 16931 Tools) →](https://levelpdf.com)**
 > - **[Convert Single or Bulk (1–500) Peppol / XRechnung XMLs to A4 PDF (.ZIP) →](https://levelpdf.com/en/bulk-peppol-xrechnung-xml-to-pdf-batch-validator)** · **[Plain PDF → Peppol UBL / ZUGFeRD 2.4 →](https://levelpdf.com/en/pdf-to-factur-x-zugferd)**
-> - **[Download 18 Free Synthetic XRechnung, ZUGFeRD PDF/A-3b, Peppol & SEPA Test Vectors (.ZIP) →](https://levelpdf.com/en/xrechnung-zugferd-peppol-sample-xml-pdf-download)**
+> - **[Download 21 Synthetic XRechnung, ZUGFeRD PDF/A-3b, Peppol & SEPA Test Vectors (.ZIP) →](https://levelpdf.com/en/xrechnung-zugferd-peppol-sample-xml-pdf-download)**
 > - **Instant Live Previews:** [🇩🇪 XRechnung 3.0 + Skonto](https://levelpdf.com/de/xrechnung-zugferd-anzeigen?sample=xrechnung-3-skonto-ubl) · [🇧🇪 Peppol 0208 → PDF](https://levelpdf.com/nl/peppol-ubl-naar-pdf?sample=peppol-be-0208-ubl) · [🧪 Fix `BR-CO-15` Error](https://levelpdf.com/en/en16931-xml-validator?sample=negative-broken-br-co-15-cii)
 
 Zero-dependency **Command-Line Interface (CLI)** and **Node.js 18+ ESM SDK** for **European `EN 16931` electronic invoicing** (**German `XRechnung 3.0`**, **French `Factur-X 1.07 ISO 19005-3 PDF/A-3b`**, **`ZUGFeRD 2.4`**, **Belgian `Peppol BIS Billing 3.0`**, **Polish `KSeF FA(3)`**, **Italian `FatturaPA 1.2.2 (SdI)`**, and **Spanish `Facturae 3.2.2 (FACe / VeriFactu)`**), powered by **[LevelPDF.com](https://levelpdf.com)** (zero data retention, no API key required).
