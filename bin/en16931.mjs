@@ -142,17 +142,20 @@ export async function verifyTaxAndPeppolId(identifier, { country, apiUrl = DEFAU
   return res.json();
 }
 
-export async function validateInvoiceFile(filePath, { autoFix = false, apiUrl = DEFAULT_API } = {}) {
+export async function validateInvoiceFile(
+  filePath,
+  { autoFix = false, strictMode = false, apiUrl = DEFAULT_API } = {},
+) {
   const abs = path.resolve(process.cwd(), filePath);
   const ext = path.extname(abs).toLowerCase();
   const body =
     ext === '.pdf'
-      ? { pdfBase64: fs.readFileSync(abs).toString('base64'), autoFix }
-      : { xml: fs.readFileSync(abs, 'utf8'), autoFix };
+      ? { pdfBase64: fs.readFileSync(abs).toString('base64'), autoFix, strictMode }
+      : { xml: fs.readFileSync(abs, 'utf8'), autoFix, strictMode };
 
   const res = await fetch(`${apiUrl.replace(/\/+$/, '')}/api/v1/validate`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'User-Agent': 'en16931-cli/2.4.0' },
+    headers: { 'Content-Type': 'application/json', 'User-Agent': 'en16931-cli/3.0.0' },
     body: JSON.stringify(body),
   });
   return res.json();
@@ -184,10 +187,10 @@ export async function convertInvoiceXml(xmlString, { to = 'xrechnung', apiUrl = 
 }
 
 function printHelp() {
-  console.log(`en16931-cli v2.9.0 — European EN 16931 E-Invoice & PDF/A-3b CLI (https://levelpdf.com)
+  console.log(`en16931-cli v3.0.0 — European EN 16931 E-Invoice & PDF/A-3b CLI (https://levelpdf.com)
 
 Usage:
-  en16931 validate    <invoice.xml|invoice.pdf> [--fix] [--json]
+  en16931 validate    <invoice.xml|invoice.pdf> [--fix] [--strict] [--json]
   en16931 convert     <invoice.xml> --to <xrechnung|peppol|facturx|zugferd|pdfa3> [--out <file>]
   en16931 credit-note <invoice.xml> [--number <CN-ID>] [--out <file>]
   en16931 vat-summary <inv1.xml> [inv2.xml...] [--jurisdiction <DE_USTVA|FR_CA3|NL_BTW|BE_INTERVAT|PL_JPK_V7M|ES_MODELO_303|IT_LIQUIDAZIONE_IVA>]
@@ -199,7 +202,9 @@ Usage:
   en16931 iban        <IBAN>
   en16931 rf          <invoiceRefOrRfCode>
 
-Zero data retention · 37 free local browser tools: https://levelpdf.com`);
+Zero data retention · 39 free local browser tools & 22 sample XML/PDF vectors:
+  https://levelpdf.com/en/en16931-xml-validator
+  https://levelpdf.com/en/xrechnung-zugferd-peppol-sample-xml-pdf-download`);
 }
 
 async function main() {
@@ -300,23 +305,33 @@ async function main() {
   if (cmd === 'validate') {
     const target = args[1];
     if (!target) {
-      console.error('Usage: en16931 validate <invoice.xml|invoice.pdf> [--fix] [--json]');
+      console.error('Usage: en16931 validate <invoice.xml|invoice.pdf> [--fix] [--strict] [--json]');
       process.exitCode = 1;
       return;
     }
     const autoFix = args.includes('--fix');
+    const strictMode = args.includes('--strict');
     const asJson = args.includes('--json');
-    const data = await validateInvoiceFile(target, { autoFix });
+    const data = await validateInvoiceFile(target, { autoFix, strictMode });
     if (asJson) {
       console.log(JSON.stringify(data, null, 2));
     } else if (data.validation) {
       const r = data.validation;
       console.log(
-        `${r.valid ? 'PASS' : 'FAIL'} · Profile: ${r.detectedProfile} · Score: ${r.complianceScore}/100 · Errors: ${r.errorCount}`,
+        `${r.valid ? 'PASS' : 'FAIL'} · Profile: ${r.detectedProfile} · Score: ${r.complianceScore}/100 · Errors: ${r.errorCount}${data.strictMode ? ' · [GoBD Strict Mode]' : ''}`,
       );
+      if (Array.isArray(data.recordedRepairs) && data.recordedRepairs.length > 0) {
+        console.log(`  Recorded GoBD Repairs (${data.recordedRepairs.length} edits):`);
+        for (const ed of data.recordedRepairs) {
+          console.log(`    [REPAIRED] ${ed.ruleId} (${ed.btId} ${ed.field}): ${ed.originalValue} -> ${ed.repairedValue}`);
+        }
+      }
       for (const iss of r.issues || []) {
         console.log(`  [${iss.severity}] ${iss.code} (${iss.btId || 'EN16931'}): ${iss.title}`);
       }
+      console.log(
+        `  Visual A4 PDF & GoBD Audit Certificate (100% local browser RAM): https://levelpdf.com/en/en16931-xml-validator`,
+      );
     } else {
       console.error(data.error || 'Validation failed.');
       process.exitCode = 1;
